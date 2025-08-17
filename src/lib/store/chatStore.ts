@@ -28,24 +28,24 @@ export const useChatStore = create<ChatState>()(
         set({ isLoading: true, error: null });
 
         try {
-          const stats = await fetchSessionStats(sessionId);
+          const response = await fetchSessionStats(sessionId);
 
           const sentimentBreakdown: SentimentBreakdown = {
-            positive: stats.stats.total_positive_messages,
-            negative: stats.stats.total_negative_messages,
-            neutral: stats.stats.total_neutral_messages,
-            total: stats.stats.total_messages,
+            positive: response.stats.total_positive_messages,
+            negative: response.stats.total_negative_messages,
+            neutral: response.stats.total_neutral_messages,
+            total: response.stats.total_messages,
           };
 
           set({
-            stats: stats.stats,
+            stats: response.stats,
             sentimentBreakdown,
             isLoading: false,
             error: null,
           });
 
           // console.log("Stats fetched and state initialized:", {
-          //   stats: stats.stats,
+          //   stats: response.stats,
           //   sentimentBreakdown,
           // });
         } catch (error) {

@@ -5,7 +5,11 @@ import {
   handleApiError,
   refreshSessionData,
 } from "@/lib/http-api";
-import { Message as MessageType, WebSocketMessageResponse } from "@/lib/types";
+import {
+  DirectMessage,
+  Message as MessageType,
+  WebSocketMessageResponse,
+} from "@/lib/types";
 import { ChatWebSocket } from "@/lib/websocket";
 import { useQuery } from "@tanstack/react-query";
 import { ChevronDown, ChevronUp, RefreshCw, Wifi, WifiOff } from "lucide-react";
@@ -13,7 +17,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Message } from "./Message";
 import { MessageInput } from "./MessageInput";
-import SessionStatistics from "./pages/SessionStatistics";
+import SessionStatistics from "./sections/SessionStatistics";
 import { ChatSkeleton } from "./ui/ChatSkeleton";
 import { useChatStore } from "@/lib/store/chatStore";
 
@@ -22,7 +26,9 @@ interface ChatProps {
 }
 
 export function Chat({ sessionId }: ChatProps) {
-  const [localMessages, setLocalMessages] = useState<MessageType[]>([]);
+  const [localMessages, setLocalMessages] = useState<
+    (MessageType | DirectMessage)[]
+  >([]);
   const [isWebSocketConnected, setIsWebSocketConnected] = useState(false);
   const [webSocket, setWebSocket] = useState<ChatWebSocket | null>(null);
   const [showStatsPanel, setShowStatsPanel] = useState(false);

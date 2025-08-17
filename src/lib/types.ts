@@ -6,6 +6,18 @@ export interface Message {
   analytics?: MessageAnalytics;
 }
 
+export interface DirectMessage {
+  id: string;
+  content: string;
+  sender: "user" | "system";
+  timestamp: Date;
+  sentiment: "positive" | "negative" | "neutral";
+  word_count: number;
+  is_question: boolean;
+  char_count: number;
+  sentence_count: number;
+}
+
 export interface MessageAnalytics {
   sentiment: "positive" | "negative" | "neutral";
   wordCount: number;
